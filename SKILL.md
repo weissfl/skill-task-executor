@@ -38,9 +38,9 @@ START_working-patterns
 ### Working patterns
 
 1. **Closing a task**
-   `TRIGGER: the task is finished → ACTION: assemble the Summary block; GET the task; PATCH — description = current + Summary, status=done → GOAL: done, Summary in the description.`
+   `TRIGGER: the task is finished → ACTION: work context present (the agent did the work, or the user supplied details) — GET the task; PATCH — description = current + Summary, status=done; no work context — PATCH status=done alone → GOAL: the task is done; Summary only when there is something to record.`
 
-The "Summary" block: **Decision** — what and how; **Rationale** — why this way, rejected alternatives included; **Problems** — blockers and workarounds; **Deviations** — assumptions and compromises vs scope; omit empty items.
+The "Summary" block: **Decision** — what and how; **Rationale** — why this way, rejected alternatives included; **Problems** — blockers and workarounds; **Deviations** — assumptions and compromises vs scope; omit empty items. The block is written only when work context exists; its absence never blocks closing.
 END_working-patterns
 
 END_task-executor
